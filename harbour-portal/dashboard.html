@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Portal • Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brand-info">
+            <h1>Harbour Portal</h1>
+            <p>School Management System</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="dashboard.html" class="active-link">Dashboard</a>
+          <a href="students.html">Students</a>
+          <a href="teachers.html">Teachers</a>
+          <a href="attendance.html">Attendance</a>
+          <a href="grades.html">Grades</a>
+          <a href="settings.html">Settings</a>
+        </div>
+        <div class="top-actions">
+          <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme">&#x263C;</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button>
+          <div class="user-pill">
+            <span class="avatar">A</span>
+            <div class="user-info">
+              <div class="name" id="userName">Admin</div>
+              <div class="role" id="userRole">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-section">Main Menu</div>
+        <nav class="nav">
+          <a href="dashboard.html" class="active"><span class="nav-ico">&#x1F3E0;</span> Dashboard <span class="badge">Home</span></a>
+          <a href="students.html"><span class="nav-ico">&#x1F393;</span> Students <span class="badge" id="navStudents">0</span></a>
+          <a href="teachers.html"><span class="nav-ico">&#x1F9D1;&zwj;&#x1F3EB;</span> Teachers <span class="badge">Manage</span></a>
+          <a href="attendance.html"><span class="nav-ico">&#x1F4C5;</span> Attendance <span class="badge">Records</span></a>
+          <a href="grades.html"><span class="nav-ico">&#x1F4DA;</span> Grades <span class="badge">Report</span></a>
+        </nav>
+        <div class="nav-section">System</div>
+        <nav class="nav">
+          <a href="settings.html"><span class="nav-ico">&#x2699;&#xFE0F;</span> Settings <span class="badge">Admin</span></a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <span style="font-size:13px;color:var(--text3)" id="welcomeMsg">Welcome back, Admin</span>
+        </div>
+        <div class="page-body">
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-icon">&#x1F393;</div>
+              <div class="metric-label">Total Students</div>
+              <div class="metric-value" id="kpiStudents">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon">&#x1F9D1;&zwj;&#x1F3EB;</div>
+              <div class="metric-label">Total Teachers</div>
+              <div class="metric-value" id="kpiTeachers">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon">&#x1F4C5;</div>
+              <div class="metric-label">Attendance Records</div>
+              <div class="metric-value" id="kpiAttendance">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon">&#x1F4CA;</div>
+              <div class="metric-label">Grade Entries</div>
+              <div class="metric-value" id="kpiGrades">0</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Quick Actions</h3></div>
+              <div class="card-body">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <a class="btn btn-primary btn-sm" href="students.html">+ Add Student</a>
+                  <a class="btn btn-sm" href="attendance.html">Record Attendance</a>
+                  <a class="btn btn-sm" href="grades.html">Enter Grades</a>
+                  <a class="btn btn-sm" href="teachers.html">Manage Teachers</a>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>System Info</h3></div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text2)">
+                  <span>Data stored in <b style="color:var(--text)">localStorage</b></span>
+                  <span>No external dependencies</span>
+                  <span>Theme persists across sessions</span>
+                  <div style="display:flex;gap:6px;margin-top:4px">
+                    <span class="badge2 badge2-success">&#x2713; Active</span>
+                    <span class="badge2 badge2-info">&#x26A1; Local</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer>&copy; Harbour Portal &mdash; School Management System</footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/dashboard.js"></script>
+</body>
+</html>

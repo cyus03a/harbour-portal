@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Portal • Settings</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brand-info">
+            <h1>Harbour Portal</h1>
+            <p>School Management System</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="students.html">Students</a>
+          <a href="teachers.html">Teachers</a>
+          <a href="attendance.html">Attendance</a>
+          <a href="grades.html">Grades</a>
+          <a href="settings.html" class="active-link">Settings</a>
+        </div>
+        <div class="top-actions">
+          <button class="theme-btn" id="themeToggle" type="button">&#x263C;</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button>
+          <div class="user-pill">
+            <span class="avatar">A</span>
+            <div class="user-info">
+              <div class="name" id="userName">Admin</div>
+              <div class="role" id="userRole">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-section">Main Menu</div>
+        <nav class="nav">
+          <a href="dashboard.html"><span class="nav-ico">&#x1F3E0;</span> Dashboard <span class="badge">Home</span></a>
+          <a href="students.html"><span class="nav-ico">&#x1F393;</span> Students <span class="badge" id="navStudents">0</span></a>
+          <a href="teachers.html"><span class="nav-ico">&#x1F9D1;&zwj;&#x1F3EB;</span> Teachers <span class="badge">Manage</span></a>
+          <a href="attendance.html"><span class="nav-ico">&#x1F4C5;</span> Attendance <span class="badge">Records</span></a>
+          <a href="grades.html"><span class="nav-ico">&#x1F4DA;</span> Grades <span class="badge">Report</span></a>
+        </nav>
+        <div class="nav-section">System</div>
+        <nav class="nav">
+          <a href="settings.html" class="active"><span class="nav-ico">&#x2699;&#xFE0F;</span> Settings <span class="badge">Admin</span></a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb"><a href="dashboard.html">&#x2190; Dashboard</a> <span>/</span> <span>Settings</span></div>
+            <h2>Settings</h2>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h3>Appearance</h3></div>
+              <div class="card-body">
+                <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Toggle between dark and light mode. Your preference is saved automatically.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-sm" id="btnThemeDark" style="gap:6px">&#x1F319; Dark Mode</button>
+                  <button class="btn btn-sm" id="btnThemeLight" style="gap:6px">&#x2600;&#xFE0F; Light Mode</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Data Management</h3></div>
+              <div class="card-body">
+                <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Remove all student, teacher, attendance, and grade data from localStorage.</p>
+                <button class="btn btn-danger btn-sm" id="btnResetAll">&#x26A0;&#xFE0F; Reset All Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer>&copy; Harbour Portal &mdash; School Management System</footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/settings.js"></script>
+</body>
+</html>

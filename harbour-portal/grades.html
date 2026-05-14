@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Portal • Grades</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brand-info">
+            <h1>Harbour Portal</h1>
+            <p>School Management System</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="students.html">Students</a>
+          <a href="teachers.html">Teachers</a>
+          <a href="attendance.html">Attendance</a>
+          <a href="grades.html" class="active-link">Grades</a>
+          <a href="settings.html">Settings</a>
+        </div>
+        <div class="top-actions">
+          <button class="theme-btn" id="themeToggle" type="button">&#x263C;</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button>
+          <div class="user-pill">
+            <span class="avatar">A</span>
+            <div class="user-info">
+              <div class="name" id="userName">Admin</div>
+              <div class="role" id="userRole">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-section">Main Menu</div>
+        <nav class="nav">
+          <a href="dashboard.html"><span class="nav-ico">&#x1F3E0;</span> Dashboard <span class="badge">Home</span></a>
+          <a href="students.html"><span class="nav-ico">&#x1F393;</span> Students <span class="badge" id="navStudents">0</span></a>
+          <a href="teachers.html"><span class="nav-ico">&#x1F9D1;&zwj;&#x1F3EB;</span> Teachers <span class="badge">Manage</span></a>
+          <a href="attendance.html"><span class="nav-ico">&#x1F4C5;</span> Attendance <span class="badge">Records</span></a>
+          <a href="grades.html" class="active"><span class="nav-ico">&#x1F4DA;</span> Grades <span class="badge">Report</span></a>
+        </nav>
+        <div class="nav-section">System</div>
+        <nav class="nav">
+          <a href="settings.html"><span class="nav-ico">&#x2699;&#xFE0F;</span> Settings <span class="badge">Admin</span></a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb"><a href="dashboard.html">&#x2190; Dashboard</a> <span>/</span> <span>Grades</span></div>
+            <h2>Grades</h2>
+          </div>
+          <div class="right-actions">
+            <div class="search-wrap">
+              <span class="ico">&#x1F50D;</span>
+              <input id="gradeSearch" placeholder="Search grades..." />
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnAddGrade">+ Add Grade</button>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Term</th>
+                    <th>Score</th>
+                    <th style="width:140px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hint" id="gradesEmpty" style="display:none;margin-top:16px;text-align:center;font-size:14px;color:var(--text3);padding:24px">No grades found. Click "+ Add Grade" to create one.</div>
+        </div>
+        <footer>&copy; Harbour Portal &mdash; School Management System</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="gradeModalTitle">Add Grade</h3>
+          <p>Record a grade for a student.</p>
+        </div>
+        <button class="modal-close" id="btnCloseModal" onclick="document.getElementById('modalOverlay').hidden=true">&#x2715;</button>
+      </div>
+      <div class="modal-divider"></div>
+      <form id="gradeForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="grStudent">Student Name</label>
+              <input id="grStudent" placeholder="Enter student name" required />
+            </div>
+            <div class="form-group">
+              <label for="grSubject">Subject</label>
+              <input id="grSubject" placeholder="e.g. Mathematics" required />
+            </div>
+            <div class="form-group">
+              <label for="grTerm">Term</label>
+              <input id="grTerm" placeholder="e.g. Term 1" required />
+            </div>
+            <div class="form-group">
+              <label for="grScore">Score</label>
+              <input id="grScore" type="number" min="0" max="100" placeholder="0-100" required />
+            </div>
+            <div class="form-group form-actions full" style="margin-top:8px">
+              <button class="btn btn-primary" type="submit" id="btnSaveGrade" style="width:auto">Save Changes</button>
+              <button class="btn btn-ghost" type="button" id="btnCancelGrade">Cancel</button>
+            </div>
+          </div>
+          <input type="hidden" id="grId" />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/grades.js"></script>
+</body>
+</html>

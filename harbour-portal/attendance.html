@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Portal • Attendance</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brand-info">
+            <h1>Harbour Portal</h1>
+            <p>School Management System</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="students.html">Students</a>
+          <a href="teachers.html">Teachers</a>
+          <a href="attendance.html" class="active-link">Attendance</a>
+          <a href="grades.html">Grades</a>
+          <a href="settings.html">Settings</a>
+        </div>
+        <div class="top-actions">
+          <button class="theme-btn" id="themeToggle" type="button">&#x263C;</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button>
+          <div class="user-pill">
+            <span class="avatar">A</span>
+            <div class="user-info">
+              <div class="name" id="userName">Admin</div>
+              <div class="role" id="userRole">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-section">Main Menu</div>
+        <nav class="nav">
+          <a href="dashboard.html"><span class="nav-ico">&#x1F3E0;</span> Dashboard <span class="badge">Home</span></a>
+          <a href="students.html"><span class="nav-ico">&#x1F393;</span> Students <span class="badge" id="navStudents">0</span></a>
+          <a href="teachers.html"><span class="nav-ico">&#x1F9D1;&zwj;&#x1F3EB;</span> Teachers <span class="badge">Manage</span></a>
+          <a href="attendance.html" class="active"><span class="nav-ico">&#x1F4C5;</span> Attendance <span class="badge">Records</span></a>
+          <a href="grades.html"><span class="nav-ico">&#x1F4DA;</span> Grades <span class="badge">Report</span></a>
+        </nav>
+        <div class="nav-section">System</div>
+        <nav class="nav">
+          <a href="settings.html"><span class="nav-ico">&#x2699;&#xFE0F;</span> Settings <span class="badge">Admin</span></a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb"><a href="dashboard.html">&#x2190; Dashboard</a> <span>/</span> <span>Attendance</span></div>
+            <h2>Attendance</h2>
+          </div>
+          <div class="right-actions">
+            <div class="search-wrap">
+              <span class="ico">&#x1F50D;</span>
+              <input id="attendanceSearch" placeholder="Search records..." />
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnAddAttendance">+ Add Record</button>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Notes</th>
+                    <th style="width:140px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hint" id="attendanceEmpty" style="display:none;margin-top:16px;text-align:center;font-size:14px;color:var(--text3);padding:24px">No attendance records found. Click "+ Add Record" to create one.</div>
+        </div>
+        <footer>&copy; Harbour Portal &mdash; School Management System</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="attendanceModalTitle">Add Attendance</h3>
+          <p>Record daily attendance for a class.</p>
+        </div>
+        <button class="modal-close" id="btnCloseModal" onclick="document.getElementById('modalOverlay').hidden=true">&#x2715;</button>
+      </div>
+      <div class="modal-divider"></div>
+      <form id="attendanceForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="attDate">Date</label>
+              <input id="attDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="attClass">Class</label>
+              <input id="attClass" placeholder="e.g. Grade 8" required />
+            </div>
+            <div class="form-group">
+              <label for="attPresent">Present Count</label>
+              <input id="attPresent" type="number" min="0" placeholder="0" required />
+            </div>
+            <div class="form-group">
+              <label for="attAbsent">Absent Count</label>
+              <input id="attAbsent" type="number" min="0" placeholder="0" required />
+            </div>
+            <div class="form-group full">
+              <label for="attNotes">Notes (optional)</label>
+              <textarea id="attNotes" placeholder="Any additional notes..."></textarea>
+            </div>
+            <div class="form-group form-actions full" style="margin-top:8px">
+              <button class="btn btn-primary" type="submit" id="btnSaveAttendance" style="width:auto">Save Changes</button>
+              <button class="btn btn-ghost" type="button" id="btnCancelAttendance">Cancel</button>
+            </div>
+          </div>
+          <input type="hidden" id="attId" />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/pages/attendance.js"></script>
+</body>
+</html>

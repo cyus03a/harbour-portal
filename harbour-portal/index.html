@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Portal</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="auth-brand-inner">
+        <div class="auth-logo">H</div>
+        <h1>Harbour Portal</h1>
+        <p>Comprehensive school management platform. Manage students, teachers, attendance, and grades all in one place.</p>
+        <div class="auth-decoration">
+          <div class="auth-dec-item">&#x1F393;</div>
+          <div class="auth-dec-item">&#x1F4CA;</div>
+          <div class="auth-dec-item">&#x1F4BB;</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabSignin" type="button">Sign In</button>
+          <button class="auth-tab" id="tabSignup" type="button">Create Account</button>
+        </div>
+
+        <!-- SIGN IN -->
+        <div id="signinPanel">
+          <h2>Welcome back</h2>
+          <p>Sign in to your account to continue.</p>
+          <form id="loginForm" autocomplete="off">
+            <div class="input-group">
+              <label for="loginId">Email or Username</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F464;</span>
+                <input id="loginId" type="text" placeholder="Enter email or username" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="loginPass">Password</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F512;</span>
+                <input id="loginPass" type="password" placeholder="Enter your password" required />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Sign In</button>
+            <div class="error-msg" id="loginError"></div>
+          </form>
+        </div>
+
+        <!-- SIGN UP -->
+        <div id="signupPanel" style="display:none">
+          <h2>Create account</h2>
+          <p>Register to get started with Harbour Portal.</p>
+          <form id="signupForm" autocomplete="off">
+            <div class="input-group">
+              <label for="regName">Full Name</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F9D1;&zwj;&#x1F4BB;</span>
+                <input id="regName" type="text" placeholder="Enter your full name" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="regEmail">Email Address</label>
+              <div class="input-wrap">
+                <span class="ico">&#x2709;&#xFE0F;</span>
+                <input id="regEmail" type="email" placeholder="Enter your email" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="regUsername">Username</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F3F7;&#xFE0F;</span>
+                <input id="regUsername" type="text" placeholder="Choose a username" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="regRole">I am a</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F3E2;</span>
+                <select id="regRole" required style="width:100%;padding:12px 14px 12px 42px;border:1px solid var(--border);background:var(--surface2);border-radius:var(--radius-sm);outline:none;font-size:14px;appearance:auto">
+                  <option value="" disabled selected>Select your role</option>
+                  <option value="Teacher">Teacher</option>
+                  <option value="School Staff">School Staff</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Student">Student</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="regPass">Password</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F512;</span>
+                <input id="regPass" type="password" placeholder="Create a password" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="regConfirm">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="ico">&#x1F512;</span>
+                <input id="regConfirm" type="password" placeholder="Confirm your password" required />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Create Account</button>
+            <div class="error-msg" id="signupError"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      var HP = window.HarbourPortal;
+      var STORAGE = HP.STORAGE;
+
+      if (localStorage.getItem(STORAGE.session)) {
+        window.location.replace('dashboard.html');
+        return;
+      }
+
+      var tabSignin = document.getElementById('tabSignin');
+      var tabSignup = document.getElementById('tabSignup');
+      var signinPanel = document.getElementById('signinPanel');
+      var signupPanel = document.getElementById('signupPanel');
+
+      tabSignin.addEventListener('click', function () {
+        tabSignin.classList.add('active');
+        tabSignup.classList.remove('active');
+        signinPanel.style.display = '';
+        signupPanel.style.display = 'none';
+        document.getElementById('signupError').textContent = '';
+      });
+
+      tabSignup.addEventListener('click', function () {
+        tabSignup.classList.add('active');
+        tabSignin.classList.remove('active');
+        signupPanel.style.display = '';
+        signinPanel.style.display = 'none';
+        document.getElementById('loginError').textContent = '';
+      });
+
+      // ---- LOGIN ----
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('loginError');
+        err.textContent = '';
+        var loginId = document.getElementById('loginId').value.trim();
+        var password = document.getElementById('loginPass').value.trim();
+
+        var result = HP.loginUser(loginId, password);
+        if (result.ok) {
+          localStorage.setItem(STORAGE.session, JSON.stringify({
+            id: result.user.id,
+            name: result.user.name,
+            email: result.user.email,
+            username: result.user.username,
+            role: result.user.role,
+            loginAt: Date.now()
+          }));
+          window.location.replace('dashboard.html');
+        } else {
+          err.textContent = result.msg;
+        }
+      });
+
+      // ---- SIGN UP ----
+      document.getElementById('signupForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('signupError');
+        err.textContent = '';
+
+        var name = document.getElementById('regName').value.trim();
+        var email = document.getElementById('regEmail').value.trim();
+        var username = document.getElementById('regUsername').value.trim();
+        var role = document.getElementById('regRole').value;
+        var pass = document.getElementById('regPass').value;
+        var confirm = document.getElementById('regConfirm').value;
+
+        if (!name) { err.textContent = 'Please enter your full name.'; return; }
+        if (!email) { err.textContent = 'Please enter your email.'; return; }
+        if (!username) { err.textContent = 'Please choose a username.'; return; }
+        if (!role) { err.textContent = 'Please select your role.'; return; }
+        if (pass.length < 4) { err.textContent = 'Password must be at least 4 characters.'; return; }
+        if (pass !== confirm) { err.textContent = 'Passwords do not match.'; return; }
+
+        var result = HP.registerUser(name, email, username, pass, role);
+        if (result.ok) {
+          localStorage.setItem(STORAGE.session, JSON.stringify({
+            id: result.user.id,
+            name: result.user.name,
+            email: result.user.email,
+            username: result.user.username,
+            role: result.user.role,
+            loginAt: Date.now()
+          }));
+          window.location.replace('dashboard.html');
+        } else {
+          err.textContent = result.msg;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
